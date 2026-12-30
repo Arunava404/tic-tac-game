@@ -1,35 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tic Tac Toe game</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="msg-container hide ">
-        <p id="msg">winner</p>
-        <button id="new-btn">new game</button>
-    </div>
-    <main>
-       <h1> Tic Tac Toe</h1> 
-       <div class="container">
-       <div class="game">
-        <button class="box"></button>
-        <button class="box"></button>
-        <button class="box"></button>
-        <button class="box"></button>
-        <button class="box"></button>
-        <button class="box"></button>
-        <button class="box"></button>
-        <button class="box"></button>
-        <button class="box"></button>
-              
+  <main class="app" aria-label="Tic Tac Toe game">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot brand-dot-o" aria-hidden="true"></span>
+        <h1>Tic Tac Toe</h1>
+      </div>
+      <div class="header-actions">
+        <button
+          id="theme-btn"
+          type="button"
+          class="icon-btn"
+          aria-label="Toggle color theme"
+          title="Toggle light / dark theme"
+        >
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+        <button
+          id="sound-btn"
+          type="button"
+          class="icon-btn"
+          aria-label="Toggle sound effects"
+          aria-pressed="false"
+          title="Toggle sound effects"
+        >
+          <svg id="sound-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Game mode and scoreboard">
+      <div class="mode-switch" role="group" aria-label="Game mode">
+        <button id="mode-pvp" type="button" class="mode-btn is-active" aria-pressed="true">2P</button>
+        <button id="mode-ai" type="button" class="mode-btn" aria-pressed="false">vs AI</button>
+      </div>
+
+      <div class="scoreboard" aria-label="Scoreboard">
+        <div id="pill-o" class="score-pill score-o is-active">
+          <span class="score-mark">O</span>
+          <span id="score-o" class="score-val">0</span>
         </div>
-         </div>
-         <button id="reset-btn">reset button</button>
-    </main>
-    <script src="app.js"></script>
-    
+        <div id="pill-d" class="score-pill score-d">
+          <span class="score-mark">Draw</span>
+          <span id="score-d" class="score-val">0</span>
+        </div>
+        <div id="pill-x" class="score-pill score-x">
+          <span class="score-mark">X</span>
+          <span id="score-x" class="score-val">0</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="status-row">
+      <span id="demo-badge" class="demo-badge hidden">
+        <span class="demo-dot" aria-hidden="true"></span>
+        Demo
+      </span>
+      <p id="status-text" class="status-text" aria-live="polite">Player O's turn</p>
+    </div>
+
+    <div id="board-wrap" class="board-wrap">
+      <div id="board" class="board" role="grid" aria-label="Tic Tac Toe board">
+        <button type="button" class="box" data-index="0" role="gridcell" aria-label="Cell 1, empty"></button>
+        <button type="button" class="box" data-index="1" role="gridcell" aria-label="Cell 2, empty"></button>
+        <button type="button" class="box" data-index="2" role="gridcell" aria-label="Cell 3, empty"></button>
+        <button type="button" class="box" data-index="3" role="gridcell" aria-label="Cell 4, empty"></button>
+        <button type="button" class="box" data-index="4" role="gridcell" aria-label="Cell 5, empty"></button>
+        <button type="button" class="box" data-index="5" role="gridcell" aria-label="Cell 6, empty"></button>
+        <button type="button" class="box" data-index="6" role="gridcell" aria-label="Cell 7, empty"></button>
+        <button type="button" class="box" data-index="7" role="gridcell" aria-label="Cell 8, empty"></button>
+        <button type="button" class="box" data-index="8" role="gridcell" aria-label="Cell 9, empty"></button>
+      </div>
+      <svg id="win-svg" class="win-svg" aria-hidden="true"></svg>
+      <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+    </div>
+
+    <footer class="actions">
+      <button id="new-btn" type="button" class="btn btn-primary">New Game</button>
+      <button id="undo-btn" type="button" class="btn" disabled>Undo</button>
+      <button id="demo-btn" type="button" class="btn">Demo</button>
+      <button id="reset-btn" type="button" class="btn btn-muted" title="Reset scoreboard and start fresh">Reset</button>
+    </footer>
+
+    <p class="hint">Keys: 1–9 play · Arrows move · Z undo · R new game</p>
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>
